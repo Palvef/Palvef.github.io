@@ -1,1 +1,52 @@
-{{ content }}
+{% assign lang_key = page.lang | default: "zh" %}
+{% assign p = site.data.profile[lang_key] %}
+<!DOCTYPE html>
+<html lang="{{ p.lang_attr }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ page.title | default: site.title }}</title>
+  <meta name="description" content="{{ site.description }}">
+  <meta name="theme-color" content="#fcfcfd" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)">
+  <link rel="apple-touch-icon" sizes="180x180" href="{{ '/images/favicons/apple-touch-icon.png' | relative_url }}">
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ '/images/favicons/favicon-32x32.png' | relative_url }}">
+  <link rel="icon" type="image/png" sizes="16x16" href="{{ '/images/favicons/favicon-16x16.png' | relative_url }}">
+  <link rel="shortcut icon" href="{{ '/images/favicons/favicon.ico' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+</head>
+<body>
+  <div class="container">
+    <nav class="top-bar" aria-label="Navigation">
+      <a href="{{ p.blog_url }}" target="_blank" rel="noopener noreferrer">{{ p.blog_label }}</a>
+      <a href="{{ p.switch_url | relative_url }}">{{ p.switch_label }}</a>
+    </nav>
+
+    <main class="main-content">
+      {{ content }}
+    </main>
+
+    <footer class="footer">
+      <span>&copy; {{ "now" | date: "%Y" }} {{ site.title }}.</span>
+      <a href="{{ p.blog_url }}" target="_blank" rel="noopener noreferrer">{{ p.blog_label }}</a>
+    </footer>
+  </div>
+
+  <a id="back-to-top" class="back-to-top" href="#" aria-label="Back to top">
+    <svg class="back-to-top-progress" viewBox="0 0 40 40" aria-hidden="true">
+      <circle cx="20" cy="20" r="19"></circle>
+    </svg>
+    <svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 10.828l-4.95 4.95-1.414-1.414L12 8l6.364 6.364-1.414 1.414z"/></svg>
+  </a>
+
+  <script>
+    window.PALVE_EMAIL_POW = {
+      salt: "{{ site.email_pow.salt }}",
+      difficulty: {{ site.email_pow.difficulty }},
+      ct: "{{ site.email_pow.ct }}"
+    };
+  </script>
+  <script src="{{ '/assets/js/email-pow.js' | relative_url }}"></script>
+  <script src="{{ '/assets/js/main.js' | relative_url }}"></script>
+</body>
+</html>
