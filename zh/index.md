@@ -1,6 +1,6 @@
 ---
 layout: home
 title: "Palve"
-lang: en
-permalink: /en/
+lang: zh
+permalink: /zh/
 ---

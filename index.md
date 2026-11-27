@@ -1,6 +1,6 @@
 ---
 layout: home
 title: "Palve"
-lang: zh
+lang: en
 permalink: /
 ---
