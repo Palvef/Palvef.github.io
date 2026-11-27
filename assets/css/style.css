@@ -81,6 +81,106 @@ code {
   fill: currentColor;
 }
 
+/* Top page load bar + gentle staggered entrance animations */
+.page-load-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--text-primary);
+  transform-origin: left center;
+  animation: pageTopLoad 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  z-index: 1000;
+}
+
+@keyframes pageTopLoad {
+  0% { transform: scaleX(0.06); opacity: 0.85; }
+  75% { transform: scaleX(0.92); opacity: 0.85; }
+  100% { transform: scaleX(1); opacity: 0; }
+}
+
+@keyframes fadeUpIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reveal-block {
+  animation: fadeUpIn 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.reveal-block:nth-of-type(2) { animation-delay: 0.06s; }
+.reveal-block:nth-of-type(3) { animation-delay: 0.12s; }
+.reveal-block:nth-of-type(4) { animation-delay: 0.18s; }
+.reveal-block:nth-of-type(5) { animation-delay: 0.24s; }
+
+.post-entry-fade {
+  animation: fadeUpIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Shimmer skeleton while auto-fetching recent posts */
+@keyframes shimmerSlide {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.post-skeleton {
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+  padding: 10px 0;
+}
+
+.skel-date,
+.skel-title,
+.skel-desc {
+  display: block;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--bg-card) 25%, var(--bg-secondary) 50%, var(--bg-card) 75%);
+  background-size: 200% 100%;
+  animation: shimmerSlide 1.4s ease-in-out infinite;
+}
+
+.skel-date {
+  width: 78px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.skel-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.skel-title {
+  width: 48%;
+  height: 16px;
+}
+
+.skel-desc {
+  width: 82%;
+  height: 13px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-load-bar,
+  .reveal-block,
+  .post-entry-fade,
+  .skel-date,
+  .skel-title,
+  .skel-desc {
+    animation: none;
+  }
+}
+
 .container {
   max-width: 920px;
   margin: 0 auto;

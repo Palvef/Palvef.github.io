@@ -5,7 +5,7 @@ layout: default
 {% assign lang_key = page.lang | default: "zh" %}
 {% assign p = site.data.profile[lang_key] %}
 
-<section class="hero" aria-labelledby="hero-title">
+<section class="hero reveal-block" aria-labelledby="hero-title">
   <div class="hero-avatar">
     <img src="{{ '/assets/img/avatar.png' | relative_url }}" alt="Palve" loading="eager">
   </div>
@@ -20,7 +20,7 @@ layout: default
   </div>
 </section>
 
-<section class="page-section" aria-labelledby="exp-title">
+<section class="page-section reveal-block" aria-labelledby="exp-title">
   <div class="section-intro">
     <h2 class="section-title" id="exp-title">{{ p.experience_title }}</h2>
     <p>{{ p.experience_subtitle }}</p>
@@ -43,7 +43,7 @@ layout: default
   </div>
 </section>
 
-<section class="page-section" aria-labelledby="projects-title">
+<section class="page-section reveal-block" aria-labelledby="projects-title">
   <div class="section-intro">
     <h2 class="section-title" id="projects-title">{{ p.projects_title }}</h2>
     <p>{{ p.projects_subtitle }}</p>
@@ -79,28 +79,21 @@ layout: default
   </div>
 </section>
 
-<section class="page-section" aria-labelledby="writings-title">
+<section class="page-section reveal-block" aria-labelledby="writings-title">
   <div class="section-intro">
     <h2 class="section-title" id="writings-title">{{ p.writings_title }}</h2>
     <p>{{ p.writings_subtitle }}</p>
   </div>
-  <ol class="posts-list">
-    {% for item in p.writings %}
-    <li>
-      <a href="{{ item.url }}" target="_blank" rel="noopener noreferrer">
-        <span class="post-date">{{ item.date }}</span>
-        <span class="post-info">
-          <span class="post-title">{{ item.title }}</span>
-          <span class="post-desc">{{ item.desc }}</span>
-        </span>
-      </a>
-    </li>
-    {% endfor %}
+  <ol class="posts-list" id="posts-list" data-feed-url="{{ p.posts_feed_url }}" data-blog-url="{{ p.blog_url }}" aria-busy="true">
+    <li class="post-skeleton" aria-hidden="true"><span class="skel-date"></span><span class="skel-body"><span class="skel-title"></span><span class="skel-desc"></span></span></li>
+    <li class="post-skeleton" aria-hidden="true"><span class="skel-date"></span><span class="skel-body"><span class="skel-title"></span><span class="skel-desc"></span></span></li>
+    <li class="post-skeleton" aria-hidden="true"><span class="skel-date"></span><span class="skel-body"><span class="skel-title"></span><span class="skel-desc"></span></span></li>
+    <li class="post-skeleton" aria-hidden="true"><span class="skel-date"></span><span class="skel-body"><span class="skel-title"></span><span class="skel-desc"></span></span></li>
   </ol>
   <a class="posts-all" href="{{ p.blog_url }}" target="_blank" rel="noopener noreferrer">{{ p.all_posts_label }}</a>
 </section>
 
-<section class="page-section" aria-labelledby="contact-title">
+<section class="page-section reveal-block" aria-labelledby="contact-title">
   <div class="section-intro">
     <h2 class="section-title" id="contact-title">{{ p.contact_title }}</h2>
     <p>{{ p.contact_subtitle }}</p>
@@ -119,5 +112,4 @@ layout: default
     <div id="pow-inline-status" aria-live="polite"></div>
     <div id="pow-inline-result" class="pow-inline-result" hidden></div>
   </div>
-  <p class="contact-note">{{ p.contact_note }}</p>
 </section>

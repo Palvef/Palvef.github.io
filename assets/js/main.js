@@ -1,6 +1,81 @@
 'use strict';
 
 (function () {
+  var isEn = (document.documentElement.lang || '').toLowerCase().indexOf('en') === 0;
+
+  /* Auto-fetch recent writings from blog.palve.moe/posts.json */
+  var listEl = document.getElementById('posts-list');
+  if (listEl) {
+    var feedUrl = listEl.getAttribute('data-feed-url');
+    var blogUrl = listEl.getAttribute('data-blog-url') || 'https://blog.palve.moe/';
+
+    function renderPosts(posts) {
+      listEl.innerHTML = '';
+      listEl.setAttribute('aria-busy', 'false');
+      if (!Array.isArray(posts) || !posts.length) {
+        renderFallback();
+        return;
+      }
+      posts.slice(0, 5).forEach(function (item, idx) {
+        var li = document.createElement('li');
+        li.className = 'post-entry-fade';
+        li.style.animationDelay = (idx * 55) + 'ms';
+
+        var a = document.createElement('a');
+        a.href = item.url;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+
+        var dateSpan = document.createElement('span');
+        dateSpan.className = 'post-date';
+        dateSpan.textContent = item.date || '';
+
+        var infoSpan = document.createElement('span');
+        infoSpan.className = 'post-info';
+
+        var titleSpan = document.createElement('span');
+        titleSpan.className = 'post-title';
+        titleSpan.textContent = item.title || '';
+
+        var descSpan = document.createElement('span');
+        descSpan.className = 'post-desc';
+        descSpan.textContent = item.excerpt || '';
+
+        infoSpan.appendChild(titleSpan);
+        if (item.excerpt) infoSpan.appendChild(descSpan);
+        a.appendChild(dateSpan);
+        a.appendChild(infoSpan);
+        li.appendChild(a);
+        listEl.appendChild(li);
+      });
+    }
+
+    function renderFallback() {
+      listEl.innerHTML = '';
+      listEl.setAttribute('aria-busy', 'false');
+      var li = document.createElement('li');
+      var a = document.createElement('a');
+      a.href = blogUrl;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.textContent = isEn ? 'Visit blog.palve.moe to view recent posts →' : '前往 blog.palve.moe 查看全部文章 →';
+      li.appendChild(a);
+      listEl.appendChild(li);
+    }
+
+    if (feedUrl && window.fetch) {
+      fetch(feedUrl, { mode: 'cors', credentials: 'omit' })
+        .then(function (resp) {
+          if (!resp.ok) throw new Error('HTTP ' + resp.status);
+          return resp.json();
+        })
+        .then(renderPosts)
+        .catch(renderFallback);
+    } else {
+      renderFallback();
+    }
+  }
+
   /* Inline PoW Email Reveal */
   var btn = document.getElementById('contact-reveal');
   var statusEl = document.getElementById('pow-inline-status');
@@ -8,17 +83,16 @@
   var cfg = window.PALVE_EMAIL_POW;
 
   if (btn && cfg && window.PalveEmailPoW) {
-    var isEn = (document.documentElement.lang || '').toLowerCase().indexOf('en') === 0;
     var text = isEn ? {
-      working: 'Running browser SHA-256 Proof-of-Work…',
-      progress: function (h, ms) { return 'Solving PoW: ' + h.toLocaleString() + ' hashes (' + (ms / 1000).toFixed(1) + 's)'; },
-      verified: function (n, ms) { return 'Verified in ' + (ms / 1000).toFixed(2) + 's (nonce ' + n + ').'; },
+      working: 'Verifying…',
+      progress: function (h, ms) { return 'Verifying… ' + h.toLocaleString() + ' (' + (ms / 1000).toFixed(1) + 's)'; },
+      verified: function (n, ms) { return 'Verified (' + (ms / 1000).toFixed(2) + 's)'; },
       copy: 'Copy',
       copied: 'Copied'
     } : {
-      working: '正在执行浏览器 SHA-256 工作量证明…',
-      progress: function (h, ms) { return '计算中：已完成 ' + h.toLocaleString() + ' 次哈希（' + (ms / 1000).toFixed(1) + 's）'; },
-      verified: function (n, ms) { return '验证通过，耗时 ' + (ms / 1000).toFixed(2) + 's（nonce ' + n + '）。'; },
+      working: '验证中…',
+      progress: function (h, ms) { return '验证中… ' + h.toLocaleString() + '（' + (ms / 1000).toFixed(1) + 's）'; },
+      verified: function (n, ms) { return '验证通过（' + (ms / 1000).toFixed(2) + 's）'; },
       copy: '复制',
       copied: '已复制'
     };
@@ -28,6 +102,7 @@
     btn.addEventListener('click', function () {
       if (solvedEmail) return;
       btn.disabled = true;
+      btn.classList.add('is-busy');
       statusEl.textContent = text.working;
 
       window.PalveEmailPoW.solve(
